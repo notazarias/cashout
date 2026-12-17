@@ -1,32 +1,34 @@
-# React + TypeScript + Vite
+# CashOut
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+CashOut is a poker bankroll tracker for home games: track buy-ins and cash-outs live, then see who owes whom without doing the math by hand.
 
-Currently, two official plugins are available:
+**[Try the live demo](https://cashout-jet.vercel.app/)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## React Compiler
+<img width="1495" height="733" alt="Screenshot 2026-12-17 at 12 21 51 AM" src="https://github.com/user-attachments/assets/fe3b72d0-c993-4f1e-bdf6-1f1db6ac5270" />
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Expanding the Oxlint configuration
+## What it does
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+- **Live tables:** Track buy-ins and cash-outs in real time as friends play.
+- **Guest access:** Join with a table code without creating an account, or sign in by email or with Google.
+- **Automatic settlement:** Turn players' final balances into a list of who should pay whom and how much. Direct settlement groups what players owe to reduce the number of payments.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+## How a game flows
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+1. **Host:** Create a table and share its join code.
+2. **Join:** Friends enter the code, with or without an account.
+3. **Play:** Record buy-ins and cash-outs as they happen.
+4. **Settle:** Close the table to see the suggested payments.
+
+## How I built it
+
+I built and deployed CashOut as a solo project. The frontend uses **React, TypeScript, and Vite**. **Supabase** handles authentication, the Postgres database, and real-time updates. **Vercel** hosts the app, and **Sentry** tracks errors.
+
+I used **Claude** to help build the UI and the Supabase backend, including polishing touch targets on mobile. Settlement uses deterministic TypeScript logic, not an AI model.
+
+## Security and testing
+
+- **Database access:** I designed Postgres row-level security policies and tested them with simulated user identities to check that users couldn't read or change data outside their permissions.
+- **Rate limiting:** I added rate limits to table-code joins and fixed a transaction issue that prevented failed attempts from being recorded reliably.
+- **Account deletion:** The repo includes an [account-deletion runbook](docs/account-deletion.md).
