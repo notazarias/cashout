@@ -5,7 +5,8 @@ CashOut is a poker bankroll tracker for home games: track buy-ins and cash-outs 
 **[Try the live demo](https://cashout-jet.vercel.app/)**
 
 
-<img width="1495" height="733" alt="Screenshot 2026-12-17 at 12 21 51 AM" src="https://github.com/user-attachments/assets/fe3b72d0-c993-4f1e-bdf6-1f1db6ac5270" />
+<img width="1505" height="853" alt="Screenshot 2026-12-17 at 12 26 26 AM" src="https://github.com/user-attachments/assets/6d572553-99c7-4293-96ca-da05926683f1" />
+
 
 
 ## What it does
